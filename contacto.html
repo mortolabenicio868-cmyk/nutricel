@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto · Nutricel</title>
+  <meta name="description" content="Contactá a Nutricel por WhatsApp, Instagram o email. Dirección del consultorio, cómo llegar y horarios de atención.">
+  <meta name="theme-color" content="#2FA58A">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://mortolabenicio868-cmyk.github.io/nutricel/contacto.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Nutricel">
+  <meta property="og:title" content="Contacto · Nutricel">
+  <meta property="og:description" content="WhatsApp, Instagram, email, dirección y horarios de atención de Nutricel.">
+  <meta property="og:url" content="https://mortolabenicio868-cmyk.github.io/nutricel/contacto.html">
+  <meta property="og:image" content="https://mortolabenicio868-cmyk.github.io/nutricel/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nutricel, consultorio de nutrición">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contacto · Nutricel">
+  <meta name="twitter:description" content="WhatsApp, Instagram, email, dirección y horarios de atención de Nutricel.">
+  <meta name="twitter:image" content="https://mortolabenicio868-cmyk.github.io/nutricel/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="emergency" role="note" data-emergency></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">N</span><span class="brand-name" data-clinic="nombre"></span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+        <a class="btn btn-primary btn-sm" href="turnos.html">Sacar turno</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow"><span data-icon="chat"></span>Contacto</p>
+        <h1>Hablemos</h1>
+        <p class="lead">Escribinos por el medio que prefieras. Para pedir un turno, lo más rápido es el formulario de turnos o WhatsApp.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 1.5rem" aria-label="Medios de contacto">
+      <div class="container">
+        <!-- Tarjetas generadas desde WHATSAPP_NUMBER y CLINIC (instagram, email) -->
+        <div class="contact-cards" data-contact-cards></div>
+
+        <div class="info-grid">
+          <div class="card info-card reveal">
+            <h2><span data-icon="pin"></span>Dirección</h2>
+            <p><span data-clinic="direccion"></span><br><span data-clinic="zona"></span></p>
+            <a class="btn btn-secondary" data-href="maps" target="_blank" rel="noopener">Cómo llegar en Google Maps<span class="sr-only"> (se abre en una pestaña nueva)</span><span data-icon="external"></span></a>
+          </div>
+          <div class="card info-card reveal">
+            <h2><span data-icon="clock"></span>Horarios de atención</h2>
+            <p data-clinic="horarios"></p>
+            <p>Modalidad: <span data-clinic="modalidad"></span></p>
+            <a class="btn btn-primary" href="turnos.html">Sacar turno<span data-icon="arrow"></span></a>
+          </div>
+        </div>
+
+        <!-- Mapa opcional: se muestra si MAP_EMBED_URL tiene un link -->
+        <div class="map" data-map hidden></div>
+      </div>
+    </section>
+
+    <section class="section section-soft" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2 id="faq-title">Antes de escribirnos</h2>
+        </div>
+        <div class="faq" data-faq></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-footer></footer>
+</body>
+</html>

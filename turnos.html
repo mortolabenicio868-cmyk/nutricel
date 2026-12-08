@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sacar turno · Nutricel</title>
+  <meta name="description" content="Pedí tu turno en Nutricel en 5 pasos: servicio, modalidad, día y franja horaria preferida y tus datos de contacto. Te confirmamos por WhatsApp.">
+  <meta name="theme-color" content="#2FA58A">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://mortolabenicio868-cmyk.github.io/nutricel/turnos.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Nutricel">
+  <meta property="og:title" content="Sacar turno · Nutricel">
+  <meta property="og:description" content="Elegí servicio, día y horario preferido y pedí tu turno por WhatsApp.">
+  <meta property="og:url" content="https://mortolabenicio868-cmyk.github.io/nutricel/turnos.html">
+  <meta property="og:image" content="https://mortolabenicio868-cmyk.github.io/nutricel/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nutricel, consultorio de nutrición">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sacar turno · Nutricel">
+  <meta name="twitter:description" content="Elegí servicio, día y horario preferido y pedí tu turno por WhatsApp.">
+  <meta name="twitter:image" content="https://mortolabenicio868-cmyk.github.io/nutricel/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="emergency" role="note" data-emergency></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">N</span><span class="brand-name" data-clinic="nombre"></span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+        <a class="btn btn-primary btn-sm" href="turnos.html">Sacar turno</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow"><span data-icon="calendar"></span>Turnos</p>
+        <h1>Sacá tu turno</h1>
+        <p class="lead">Completá estos pasos y te armamos el pedido para enviarlo por WhatsApp. El día y la franja que elijas son una preferencia: te respondemos para confirmar la hora exacta.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 1.5rem">
+      <div class="container booking-layout">
+
+        <!-- Formulario paso a paso. No guarda datos en ningún lado. -->
+        <form id="booking-form" class="wizard" novalidate aria-label="Solicitud de turno">
+          <div class="wizard-progress">
+            <p class="wizard-count" aria-live="polite">Paso <strong data-step-current>1</strong> de 5: <span data-step-name>Servicio</span></p>
+            <div class="progress-track" aria-hidden="true"><div class="progress-bar"></div></div>
+            <ol class="wizard-steps" aria-hidden="true">
+              <li>Servicio</li><li>Modalidad</li><li>Día y franja</li><li>Tus datos</li><li>Confirmar</li>
+            </ol>
+          </div>
+
+          <!-- Paso 1 -->
+          <section class="wizard-step" data-name="Servicio" aria-labelledby="s1-title">
+            <h2 id="s1-title" tabindex="-1">¿Qué servicio necesitás?</h2>
+            <fieldset aria-describedby="err-servicio">
+              <legend class="sr-only">Servicio</legend>
+              <div class="options" data-service-options></div>
+              <p class="field-error" id="err-servicio" hidden></p>
+            </fieldset>
+          </section>
+
+          <!-- Paso 2 -->
+          <section class="wizard-step" data-name="Modalidad" aria-labelledby="s2-title" hidden>
+            <h2 id="s2-title" tabindex="-1">¿Cómo preferís la consulta?</h2>
+            <fieldset aria-describedby="err-modalidad">
+              <legend class="sr-only">Modalidad</legend>
+              <div class="options" data-modalidad-options></div>
+              <p class="notice" data-modalidad-note hidden></p>
+              <p class="field-error" id="err-modalidad" hidden></p>
+            </fieldset>
+          </section>
+
+          <!-- Paso 3 -->
+          <section class="wizard-step" data-name="Día y franja" aria-labelledby="s3-title" hidden>
+            <h2 id="s3-title" tabindex="-1">¿Qué día y horario te quedan mejor?</h2>
+            <p class="step-help">Horario de atención: <span data-clinic="horarios"></span>. Es una preferencia: la hora exacta la confirmamos por WhatsApp.</p>
+            <fieldset aria-describedby="err-fecha">
+              <legend>Día preferido</legend>
+              <div class="calendar" data-calendar></div>
+              <div class="cal-legend" aria-hidden="true">
+                <span><i class="l-on"></i>Elegido</span>
+                <span><i></i>Disponible</span>
+                <span><i class="l-off"></i>Sin atención</span>
+              </div>
+              <p class="date-chosen" data-date-chosen aria-live="polite"></p>
+              <p class="field-error" id="err-fecha" hidden></p>
+            </fieldset>
+            <fieldset aria-describedby="err-franja">
+              <legend>Franja horaria preferida</legend>
+              <div class="options options-compact">
+                <label class="option">
+                  <input type="radio" name="franja" value="manana">
+                  <span class="option-body"><span class="option-icon" data-icon="sun"></span><span class="option-text"><span class="option-title">Mañana</span></span></span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="franja" value="tarde">
+                  <span class="option-body"><span class="option-icon" data-icon="sunset"></span><span class="option-text"><span class="option-title">Tarde</span></span></span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="franja" value="otra">
+                  <span class="option-body"><span class="option-icon" data-icon="dots"></span><span class="option-text"><span class="option-title">Otra</span></span></span>
+                </label>
+              </div>
+              <div class="field" data-franja-otra hidden style="margin-top: 1rem">
+                <label for="franja-otra">¿Qué horario te queda cómodo?</label>
+                <input class="input" id="franja-otra" name="franja-otra" type="text" maxlength="60" autocomplete="off" placeholder="Ej.: después de las 16 h" aria-describedby="err-franja">
+              </div>
+              <p class="field-error" id="err-franja" hidden></p>
+            </fieldset>
+          </section>
+
+          <!-- Paso 4 -->
+          <section class="wizard-step" data-name="Tus datos" aria-labelledby="s4-title" hidden>
+            <h2 id="s4-title" tabindex="-1">Tus datos de contacto</h2>
+            <div class="notice notice-warn" role="note">
+              <span data-icon="lock"></span>
+              <p><strong>No escribas datos de salud en este formulario; los conversamos en la consulta.</strong> Solo te pedimos lo necesario para coordinar el turno.</p>
+            </div>
+            <div class="field">
+              <label for="nombre">Nombre y apellido</label>
+              <input class="input" id="nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required aria-describedby="err-nombre">
+              <p class="field-error" id="err-nombre" hidden></p>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="telefono">Teléfono (WhatsApp)</label>
+                <input class="input" id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" required aria-describedby="hint-telefono err-telefono">
+                <span class="hint" id="hint-telefono">Con código de área. Ej.: 11 1234 5678</span>
+                <p class="field-error" id="err-telefono" hidden></p>
+              </div>
+              <div class="field">
+                <label for="email">Email <span class="optional">(opcional)</span></label>
+                <input class="input" id="email" name="email" type="email" autocomplete="email" maxlength="100" aria-describedby="err-email">
+                <p class="field-error" id="err-email" hidden></p>
+              </div>
+            </div>
+            <fieldset aria-describedby="err-primera">
+              <legend>¿Es tu primera consulta con nosotros?</legend>
+              <div class="options options-compact">
+                <label class="option">
+                  <input type="radio" name="primera" value="si">
+                  <span class="option-body"><span class="option-text"><span class="option-title">Sí, es la primera</span></span><span class="option-check" data-icon="check"></span></span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="primera" value="no">
+                  <span class="option-body"><span class="option-text"><span class="option-title">No, ya vine</span></span><span class="option-check" data-icon="check"></span></span>
+                </label>
+              </div>
+              <p class="field-error" id="err-primera" hidden></p>
+            </fieldset>
+          </section>
+
+          <!-- Paso 5 -->
+          <section class="wizard-step" data-name="Confirmar" aria-labelledby="s5-title" hidden>
+            <h2 id="s5-title" tabindex="-1">Revisá tu pedido</h2>
+            <dl class="summary" data-summary></dl>
+            <div class="field">
+              <label class="check">
+                <input type="checkbox" name="consentimiento" id="consentimiento" required aria-describedby="err-consentimiento">
+                <span>Acepto que usen estos datos solo para coordinar mi turno. <a href="privacidad.html" target="_blank" rel="noopener">Ver política de privacidad<span class="sr-only"> (se abre en una pestaña nueva)</span></a></span>
+              </label>
+              <p class="field-error" id="err-consentimiento" hidden></p>
+            </div>
+            <a id="wa-send" class="btn btn-primary btn-lg btn-block" href="#" target="_blank" rel="noopener">
+              <span data-icon="whatsapp"></span>Solicitar turno por WhatsApp<span class="sr-only"> (se abre WhatsApp en una pestaña nueva)</span>
+            </a>
+            <div class="notice" style="margin-top: 1rem">
+              <span data-icon="info"></span>
+              <p><strong>El turno queda confirmado cuando te respondemos por WhatsApp.</strong></p>
+            </div>
+            <div class="notice sent-msg" data-sent hidden role="status">
+              <span data-icon="check"></span>
+              <p>Te abrimos WhatsApp con el pedido armado. Solo falta tocar «Enviar» en el chat. Si no se abrió, volvé a tocar el botón.</p>
+            </div>
+          </section>
+
+          <p class="error-summary" data-error-summary role="alert"></p>
+
+          <div class="wizard-nav">
+            <button type="button" class="btn btn-ghost" data-prev hidden>Atrás</button>
+            <button type="button" class="btn btn-primary" data-next>Siguiente<span data-icon="arrow"></span></button>
+          </div>
+        </form>
+
+        <aside class="booking-aside" aria-label="Información útil">
+          <div class="card aside-card">
+            <h2>Antes de pedir tu turno</h2>
+            <ul class="aside-list">
+              <li><span data-icon="whatsapp"></span><span>El turno queda confirmado cuando te respondemos por WhatsApp.</span></li>
+              <li><span data-icon="clock"></span><span data-clinic="horarios"></span></li>
+              <li><span data-icon="devices"></span><span>Modalidad: <span data-clinic="modalidad"></span></span></li>
+              <li><span data-icon="card"></span><span>Obras sociales: <span data-clinic="obrasSociales"></span></span></li>
+              <li><span data-icon="lock"></span><span>No guardamos tus datos en este sitio. Solo viajan en el mensaje que vos enviás.</span></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Agenda online: solo aparece si BOOKING_URL tiene un link -->
+    <section class="section section-soft" aria-labelledby="agenda-title" data-booking-embed hidden>
+      <div class="container">
+        <div class="section-head">
+          <h2 id="agenda-title">Agendá directamente en el calendario</h2>
+          <p>Si preferís, elegí un horario disponible en la agenda online.</p>
+        </div>
+        <div class="embed" data-booking-frame></div>
+        <p style="margin-top: 1.25rem">
+          <a class="btn btn-secondary" data-href="booking" target="_blank" rel="noopener">Abrir la agenda en una pestaña nueva<span data-icon="external"></span></a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-footer></footer>
+</body>
+</html>

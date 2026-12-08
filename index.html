@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nutricel · Consultorio de nutrición · Sacá tu turno</title>
+  <meta name="description" content="Nutricel: consultorio de nutrición con atención presencial y virtual. Elegí servicio, día y horario y pedí tu turno por WhatsApp en pocos pasos.">
+  <meta name="theme-color" content="#2FA58A">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://mortolabenicio868-cmyk.github.io/nutricel/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Nutricel">
+  <meta property="og:title" content="Nutricel · Tu consulta, a tu ritmo">
+  <meta property="og:description" content="Consultorio de nutrición. Pedí tu turno presencial o virtual por WhatsApp en pocos pasos.">
+  <meta property="og:url" content="https://mortolabenicio868-cmyk.github.io/nutricel/">
+  <meta property="og:image" content="https://mortolabenicio868-cmyk.github.io/nutricel/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nutricel, consultorio de nutrición">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nutricel · Tu consulta, a tu ritmo">
+  <meta name="twitter:description" content="Consultorio de nutrición. Pedí tu turno presencial o virtual por WhatsApp en pocos pasos.">
+  <meta name="twitter:image" content="https://mortolabenicio868-cmyk.github.io/nutricel/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="emergency" role="note" data-emergency></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">N</span><span class="brand-name" data-clinic="nombre"></span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+        <a class="btn btn-primary btn-sm" href="turnos.html">Sacar turno</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Portada -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow"><span data-icon="leaf"></span><span data-clinic="especialidad"></span></p>
+          <h1 id="hero-title">Tu consulta, a tu ritmo</h1>
+          <p class="lead">Elegí el servicio, el día y el horario que te quedan cómodos. Te confirmamos el turno por WhatsApp, sin vueltas.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary btn-lg" href="turnos.html">Sacar turno<span data-icon="arrow"></span></a>
+            <a class="btn btn-secondary btn-lg" href="servicios.html">Ver servicios</a>
+          </div>
+          <p class="hero-note"><span data-icon="devices"></span><span>Modalidad: <span data-clinic="modalidad"></span></span></p>
+        </div>
+        <div class="hero-media">
+          <!-- La foto se configura en script.js → IMAGES.portada -->
+          <figure class="photo" data-photo="portada"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Franja de confianza (datos desde CLINIC) -->
+    <section class="trust-wrap" aria-label="Datos del consultorio">
+      <div class="container">
+        <ul class="trust" data-trust></ul>
+      </div>
+    </section>
+
+    <!-- 3. Servicios destacados -->
+    <section class="section" aria-labelledby="servicios-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Servicios</p>
+          <h2 id="servicios-title">¿En qué te puedo acompañar?</h2>
+          <p>Consultas pensadas para tu realidad, con un plan que se adapta a tu rutina.</p>
+        </div>
+        <div class="cards" data-services data-limit="3"></div>
+        <div class="cards-footer">
+          <a class="btn btn-secondary" href="servicios.html">Ver todos los servicios<span data-icon="arrow"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Cómo funciona -->
+    <section class="section section-soft" aria-labelledby="como-title">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow">Cómo funciona</p>
+          <h2 id="como-title">Tu turno en 3 pasos</h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">1</span>
+            <span class="card-icon" data-icon="calendar"></span>
+            <h3>Elegí el horario</h3>
+            <p>Seleccioná el servicio, el día y la franja que te quedan mejor.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">2</span>
+            <span class="card-icon" data-icon="whatsapp"></span>
+            <h3>Confirmamos por WhatsApp</h3>
+            <p>Te respondemos para confirmar el día y la hora exactos.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">3</span>
+            <span class="card-icon" data-icon="door"></span>
+            <h3>Venís a tu consulta</h3>
+            <p>En el consultorio o por videollamada, como prefieras.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. Sobre el profesional (textos en script.js → ABOUT) -->
+    <section class="section" aria-labelledby="about-title">
+      <div class="container about">
+        <figure class="photo reveal" data-photo="profesional"></figure>
+        <div class="reveal">
+          <p class="eyebrow">Sobre mí</p>
+          <h2 id="about-title" data-clinic="profesional"></h2>
+          <div class="about-meta">
+            <span class="pill"><span data-icon="leaf"></span><span data-clinic="especialidad"></span></span>
+            <span class="pill"><span data-icon="shield"></span>Matrícula&nbsp;<span data-clinic="matricula"></span></span>
+          </div>
+          <p class="about-text" data-about-text></p>
+          <h3>Formación</h3>
+          <ul class="list-icons" data-about-formacion></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonios: se muestran solo si SHOW_TESTIMONIALS = true -->
+    <section class="section section-soft" aria-labelledby="testimonios-title" data-testimonials-section hidden>
+      <div class="container">
+        <div class="section-head center"><h2 id="testimonios-title">Experiencias</h2></div>
+        <div class="cards" data-testimonials></div>
+      </div>
+    </section>
+
+    <!-- 6. Preguntas frecuentes -->
+    <section class="section section-soft" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2 id="faq-title">Lo que más nos consultan</h2>
+        </div>
+        <div class="faq" data-faq></div>
+      </div>
+    </section>
+
+    <!-- 7. Llamado a la acción -->
+    <section class="section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta reveal">
+          <h2 id="cta-title">¿Arrancamos?</h2>
+          <p>Pedí tu turno en un par de minutos. Te respondemos por WhatsApp para confirmarlo.</p>
+          <a class="btn btn-primary btn-lg" href="turnos.html">Sacar turno<span data-icon="arrow"></span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-footer></footer>
+</body>
+</html>

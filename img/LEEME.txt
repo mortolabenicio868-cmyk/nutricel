@@ -1,0 +1,3 @@
+Subí acá las fotos (por ejemplo consultorio.jpg y profesional.jpg) y escribí
+la ruta en script.js → IMAGES. Ej.: portada: "img/consultorio.jpg"
+Tamaño recomendado: 1200 px de ancho, formato JPG o WebP, menos de 300 KB.
