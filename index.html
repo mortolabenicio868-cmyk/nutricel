@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nutricel · Consultorio de nutrición · Sacá tu turno</title>
-  <meta name="description" content="Nutricel: consultorio de nutrición con atención presencial y virtual. Elegí servicio, día y horario y pedí tu turno por WhatsApp en pocos pasos.">
-  <meta name="theme-color" content="#2FA58A">
+  <title>Nutricel · Medicina Orthomolecular · Dra. Ana Gabriela Gonzalez</title>
+  <meta name="description" content="Nutricel, Medicina Orthomolecular. La Dra. Ana Gabriela Gonzalez te acompaña con atención personalizada. Pedí tu turno por WhatsApp en pocos pasos.">
+  <meta name="theme-color" content="#45BBC3">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://mortolabenicio868-cmyk.github.io/nutricel/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:site_name" content="Nutricel">
-  <meta property="og:title" content="Nutricel · Tu consulta, a tu ritmo">
-  <meta property="og:description" content="Consultorio de nutrición. Pedí tu turno presencial o virtual por WhatsApp en pocos pasos.">
+  <meta property="og:title" content="Nutricel · Medicina Orthomolecular">
+  <meta property="og:description" content="Atención personalizada con la Dra. Ana Gabriela Gonzalez. Pedí tu turno por WhatsApp en pocos pasos.">
   <meta property="og:url" content="https://mortolabenicio868-cmyk.github.io/nutricel/">
   <meta property="og:image" content="https://mortolabenicio868-cmyk.github.io/nutricel/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Nutricel, consultorio de nutrición">
+  <meta property="og:image:alt" content="Nutricel, Medicina Orthomolecular">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Nutricel · Tu consulta, a tu ritmo">
-  <meta name="twitter:description" content="Consultorio de nutrición. Pedí tu turno presencial o virtual por WhatsApp en pocos pasos.">
+  <meta name="twitter:title" content="Nutricel · Medicina Orthomolecular">
+  <meta name="twitter:description" content="Atención personalizada con la Dra. Ana Gabriela Gonzalez. Pedí tu turno por WhatsApp en pocos pasos.">
   <meta name="twitter:image" content="https://mortolabenicio868-cmyk.github.io/nutricel/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,7 +34,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">N</span><span class="brand-name" data-clinic="nombre"></span></a>
+      <a class="brand" href="index.html" data-brand></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
         <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
       </button>
@@ -55,9 +55,9 @@
       <canvas class="hero-canvas" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow"><span data-icon="leaf"></span><span data-clinic="especialidad"></span></p>
-          <h1 id="hero-title">Tu consulta, a tu ritmo</h1>
-          <p class="lead">Elegí el servicio, el día y el horario que te quedan cómodos. Te confirmamos el turno por WhatsApp, sin vueltas.</p>
+          <p class="eyebrow"><span data-icon="iv"></span><span data-clinic="nombre"></span></p>
+          <h1 id="hero-title">Medicina Orthomolecular, con atención personalizada</h1>
+          <p class="lead">La Dra. Ana Gabriela Gonzalez te acompaña con una mirada integral y un plan pensado para vos.</p>
           <div class="btn-row">
             <a class="btn btn-primary btn-lg" href="turnos.html">Sacar turno<span data-icon="arrow"></span></a>
             <a class="btn btn-secondary btn-lg" href="servicios.html">Ver servicios</a>
@@ -65,7 +65,7 @@
           <p class="hero-note"><span data-icon="devices"></span><span>Modalidad: <span data-clinic="modalidad"></span></span></p>
         </div>
         <div class="hero-media">
-          <!-- La foto se configura en script.js → IMAGES.portada -->
+          <!-- La foto se configura en script.js → IMAGES.portada (sin foto se muestra el ícono) -->
           <figure class="photo" data-photo="portada"></figure>
         </div>
       </div>
@@ -83,8 +83,8 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Servicios</p>
-          <h2 id="servicios-title">¿En qué te puedo acompañar?</h2>
-          <p>Consultas pensadas para tu realidad, con un plan que se adapta a tu rutina.</p>
+          <h2 id="servicios-title">¿Cómo te podemos acompañar?</h2>
+          <p>Consultas con tiempo para escucharte y un plan adaptado a vos.</p>
         </div>
         <div class="cards" data-services data-limit="3"></div>
         <div class="cards-footer">
@@ -117,26 +117,30 @@
             <span class="step-num" aria-hidden="true">3</span>
             <span class="card-icon" data-icon="door"></span>
             <h3>Venís a tu consulta</h3>
-            <p>En el consultorio o por videollamada, como prefieras.</p>
+            <p>En el consultorio o en tu domicilio, como prefieras.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- 5. Sobre el profesional (textos en script.js → ABOUT) -->
+    <!-- 5. Quién te atiende (textos en script.js → ABOUT) -->
     <section class="section" aria-labelledby="about-title">
       <div class="container about">
         <figure class="photo reveal" data-photo="profesional"></figure>
         <div class="reveal">
-          <p class="eyebrow">Sobre mí</p>
+          <p class="eyebrow">Quién te atiende</p>
           <h2 id="about-title" data-clinic="profesional"></h2>
           <div class="about-meta">
-            <span class="pill"><span data-icon="leaf"></span><span data-clinic="especialidad"></span></span>
-            <span class="pill"><span data-icon="shield"></span>Matrícula&nbsp;<span data-clinic="matricula"></span></span>
+            <span class="pill"><span data-icon="iv"></span><span data-clinic="especialidad"></span></span>
+            <!-- La matrícula se muestra cuando SHOW_MATRICULA = true -->
+            <span class="pill" data-requires="matricula"><span data-icon="shield"></span>Matrícula&nbsp;<span data-clinic="matricula"></span></span>
           </div>
           <p class="about-text" data-about-text></p>
-          <h3>Formación</h3>
-          <ul class="list-icons" data-about-formacion></ul>
+          <!-- La formación se muestra cuando SHOW_FORMACION = true -->
+          <div data-requires="formacion">
+            <h3>Formación</h3>
+            <ul class="list-icons" data-about-formacion></ul>
+          </div>
         </div>
       </div>
     </section>

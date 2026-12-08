@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sacar turno · Nutricel</title>
-  <meta name="description" content="Pedí tu turno en Nutricel en 5 pasos: servicio, modalidad, día y franja horaria preferida y tus datos de contacto. Te confirmamos por WhatsApp.">
-  <meta name="theme-color" content="#2FA58A">
+  <title>Sacar turno · Nutricel · Medicina Orthomolecular</title>
+  <meta name="description" content="Pedí tu turno de Medicina Orthomolecular con la Dra. Ana Gabriela Gonzalez en 5 pasos: servicio, modalidad, día y franja horaria preferida y tus datos de contacto. Te confirmamos por WhatsApp.">
+  <meta name="theme-color" content="#45BBC3">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://mortolabenicio868-cmyk.github.io/nutricel/turnos.html">
   <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://mortolabenicio868-cmyk.github.io/nutricel/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Nutricel, consultorio de nutrición">
+  <meta property="og:image:alt" content="Nutricel, Medicina Orthomolecular">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sacar turno · Nutricel">
   <meta name="twitter:description" content="Elegí servicio, día y horario preferido y pedí tu turno por WhatsApp.">
@@ -34,7 +34,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">N</span><span class="brand-name" data-clinic="nombre"></span></a>
+      <a class="brand" href="index.html" data-brand></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
         <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
       </button>
@@ -83,7 +83,7 @@
 
           <!-- Paso 2 -->
           <section class="wizard-step" data-name="Modalidad" aria-labelledby="s2-title" hidden>
-            <h2 id="s2-title" tabindex="-1">¿Cómo preferís la consulta?</h2>
+            <h2 id="s2-title" tabindex="-1">¿Dónde preferís atenderte?</h2>
             <fieldset aria-describedby="err-modalidad">
               <legend class="sr-only">Modalidad</legend>
               <div class="options" data-modalidad-options></div>
@@ -109,24 +109,8 @@
             </fieldset>
             <fieldset aria-describedby="err-franja">
               <legend>Franja horaria preferida</legend>
-              <div class="options options-compact">
-                <label class="option">
-                  <input type="radio" name="franja" value="manana">
-                  <span class="option-body"><span class="option-icon" data-icon="sun"></span><span class="option-text"><span class="option-title">Mañana</span></span></span>
-                </label>
-                <label class="option">
-                  <input type="radio" name="franja" value="tarde">
-                  <span class="option-body"><span class="option-icon" data-icon="sunset"></span><span class="option-text"><span class="option-title">Tarde</span></span></span>
-                </label>
-                <label class="option">
-                  <input type="radio" name="franja" value="otra">
-                  <span class="option-body"><span class="option-icon" data-icon="dots"></span><span class="option-text"><span class="option-title">Otra</span></span></span>
-                </label>
-              </div>
-              <div class="field" data-franja-otra hidden style="margin-top: 1rem">
-                <label for="franja-otra">¿Qué horario te queda cómodo?</label>
-                <input class="input" id="franja-otra" name="franja-otra" type="text" maxlength="60" autocomplete="off" placeholder="Ej.: después de las 16 h" aria-describedby="err-franja">
-              </div>
+              <!-- Las franjas salen de script.js → CLINIC.horarios -->
+              <div class="options options-compact" data-franja-options></div>
               <p class="field-error" id="err-franja" hidden></p>
             </fieldset>
           </section>
@@ -147,7 +131,7 @@
               <div class="field">
                 <label for="telefono">Teléfono (WhatsApp)</label>
                 <input class="input" id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" required aria-describedby="hint-telefono err-telefono">
-                <span class="hint" id="hint-telefono">Con código de área. Ej.: 11 1234 5678</span>
+                <span class="hint" id="hint-telefono">Con código de área. Ej.: 3764 12-3456</span>
                 <p class="field-error" id="err-telefono" hidden></p>
               </div>
               <div class="field">
@@ -155,6 +139,12 @@
                 <input class="input" id="email" name="email" type="email" autocomplete="email" maxlength="100" aria-describedby="err-email">
                 <p class="field-error" id="err-email" hidden></p>
               </div>
+            </div>
+            <div class="field" data-barrio-wrap hidden>
+              <label for="barrio">Barrio o zona</label>
+              <input class="input" id="barrio" name="barrio" type="text" maxlength="60" autocomplete="address-level3" aria-describedby="hint-barrio err-barrio">
+              <span class="hint" id="hint-barrio">Para la consulta a domicilio. La dirección exacta la coordinamos por WhatsApp.</span>
+              <p class="field-error" id="err-barrio" hidden></p>
             </div>
             <fieldset aria-describedby="err-primera">
               <legend>¿Es tu primera consulta con nosotros?</legend>

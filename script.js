@@ -13,35 +13,41 @@
 
 // Número de WhatsApp con código de país, SIN "+", espacios ni guiones.
 // Argentina (celular): 54 + 9 + código de área sin 0 + número sin 15.
-// Ej.: 11 1234-5678  →  "5491112345678"
-const WHATSAPP_NUMBER = "5491100000000"; // EJEMPLO
+// Ej.: 3764 50-6894  →  "5493764506894"
+const WHATSAPP_NUMBER = "5493764506894";
+// Cómo se muestra el número en la web.
+const WHATSAPP_DISPLAY = "3764 50-6894";
 
 const CLINIC = {
   nombre: "Nutricel",
-  profesional: "Lic. Nombre Apellido",                  // EJEMPLO
-  matricula: "MN 0000",                                 // EJEMPLO (MN nacional / MP provincial)
-  especialidad: "Nutrición",                            // EJEMPLO
-  direccion: "Av. Ejemplo 1234, piso 2, consultorio B", // EJEMPLO
-  zona: "Palermo, Ciudad de Buenos Aires",              // EJEMPLO
+  profesional: "Dra. Ana Gabriela Gonzalez",
+  especialidad: "Medicina Orthomolecular",
+  matricula: "MO3515",
+  direccion: "Vicente Casares 1175",
+  zona: "Posadas, Misiones",
 
   // Días y horarios de atención. Días: 0 = domingo, 1 = lunes … 6 = sábado.
-  // Podés sumar bloques, por ejemplo: { dias: [6], desde: "09:00", hasta: "13:00" }
-  // El calendario de turnos solo habilita los días que figuran acá.
+  // Cada bloque es una franja: el calendario de turnos solo habilita esos días
+  // y las franjas "Mañana" / "Tarde" salen de estos horarios.
   horarios: [
-    { dias: [1, 2, 3, 4, 5], desde: "09:00", hasta: "18:00" } // EJEMPLO
+    { dias: [1, 2, 3, 4, 5], desde: "08:00", hasta: "12:00" },
+    { dias: [1, 2, 3, 4, 5], desde: "14:00", hasta: "19:00" }
   ],
 
-  // Modalidades que ofrece el consultorio: "presencial", "virtual" o ambas.
-  modalidad: ["presencial", "virtual"], // EJEMPLO
+  // Modalidades de atención: "presencial" (en el consultorio) y/o "domicilio".
+  modalidad: ["presencial", "domicilio"],
 
   // Texto libre ("Consultar") o una lista, por ejemplo:
   // obrasSociales: ["Obra social A", "Prepaga B", "Particular"],
-  obrasSociales: "Consultar", // EJEMPLO
+  obrasSociales: "Consultar",
 
-  precio: "Consultar",          // EJEMPLO. Ej.: "$ 25.000"
-  instagram: "nutricel",        // EJEMPLO. Usuario sin "@". Vacío "" = no se muestra.
-  email: "consultas@ejemplo.com" // EJEMPLO. Opcional. Vacío "" = no se muestra.
+  precio: "Consultar",
+  instagram: "nutricel__", // Usuario sin "@". Vacío "" = no se muestra.
+  email: ""                // Opcional. Vacío "" = no se muestra.
 };
+
+// Mostrar la matrícula (inicio, pie, privacidad y datos para Google).
+const SHOW_MATRICULA = true;
 
 // Fechas sin atención (feriados, vacaciones), formato "AAAA-MM-DD".
 const DIAS_NO_DISPONIBLES = ["2026-12-25", "2027-01-01"]; // EJEMPLO
@@ -58,75 +64,68 @@ const BOOKING_URL = "";
 // Si queda vacío "", no se muestra el mapa (el link a Google Maps sigue).
 const MAP_EMBED_URL = "";
 
-// Servicios. "icono" puede ser: leaf, clipboard, refresh, activity, video,
-// apple, heart, calendar. "modalidad": ["presencial"], ["virtual"] o ambas.
-// "precio" es opcional: "" = no se muestra.
+// Servicios. "icono" puede ser: iv (suero), clipboard, home, heart, calendar,
+// refresh, leaf. "modalidad": ["presencial"], ["domicilio"] o ambas.
+// "duracion" y "precio" son opcionales: si no están, no se muestran.
 const SERVICES = [
-  { // EJEMPLO
-    id: "primera-consulta",
-    nombre: "Primera consulta",
-    descripcion: "Conocemos tus hábitos, tu rutina y tus objetivos para armar un plan a tu medida.",
-    duracion: "60 min",
-    modalidad: ["presencial", "virtual"],
-    precio: "",
+  {
+    id: "consulta-medica",
+    nombre: "Consulta médica",
+    descripcion: "Una consulta con la Dra. Gonzalez para conocer tu historia, tus necesidades y definir un plan para vos.",
+    modalidad: ["presencial"],
     icono: "clipboard"
   },
-  { // EJEMPLO
-    id: "seguimiento",
-    nombre: "Consulta de seguimiento",
-    descripcion: "Revisamos cómo te fue, ajustamos el plan y resolvemos tus dudas.",
-    duracion: "30 min",
-    modalidad: ["presencial", "virtual"],
-    precio: "",
-    icono: "refresh"
-  },
-  { // EJEMPLO
-    id: "nutricion-deportiva",
-    nombre: "Nutrición deportiva",
-    descripcion: "Una alimentación pensada para acompañar tu entrenamiento y tu día a día.",
-    duracion: "45 min",
+  {
+    id: "sueroterapia",
+    nombre: "Sueroterapia",
+    descripcion: "Aplicación de sueros por vía endovenosa, según la evaluación y la indicación de la doctora.",
     modalidad: ["presencial"],
-    precio: "",
-    icono: "activity"
+    icono: "iv"
   },
-  { // EJEMPLO
-    id: "consulta-virtual",
-    nombre: "Consulta virtual",
-    descripcion: "Atención por videollamada, desde donde estés y sin traslados.",
-    duracion: "45 min",
-    modalidad: ["virtual"],
-    precio: "",
-    icono: "video"
+  {
+    id: "consulta-domiciliaria",
+    nombre: "Consulta domiciliaria",
+    descripcion: "La doctora te atiende en tu casa. Coordinamos zona, día y horario por WhatsApp.",
+    modalidad: ["domicilio"],
+    icono: "home"
   }
 ];
 
-// Sobre el profesional (sección de inicio).
+// Quién te atiende (sección de inicio).
 const ABOUT = {
-  presentacion: // EJEMPLO
-    "Acompaño a cada persona a construir una alimentación posible, sin dietas " +
-    "extremas ni recetas iguales para todos. Escucho tu historia, tus gustos y " +
-    "tus tiempos para que el plan se adapte a tu vida, y no al revés.",
-  formacion: [ // EJEMPLO
-    "Licenciatura en Nutrición · Universidad Ejemplo",
-    "Posgrado en Nutrición Clínica · Institución Ejemplo",
-    "Actualización en Nutrición Deportiva · Institución Ejemplo"
+  presentacion:
+    "La Dra. Ana Gabriela Gonzalez está al frente de Nutricel y atiende personalmente a cada paciente. " +
+    "Su enfoque es la Medicina Orthomolecular, con tiempo para escucharte y un plan adaptado a vos.",
+  formacion: [ // EJEMPLO: completá con la formación real
+    "Título de grado · Universidad Ejemplo",
+    "Especialización · Institución Ejemplo"
   ]
 };
 
+// La sección "Formación" queda oculta hasta cargar los datos reales en
+// ABOUT.formacion. Después cambiá esto a true.
+const SHOW_FORMACION = false;
+
 // Fotos (opcional). Subí las imágenes a la carpeta img/ y escribí la ruta,
-// por ejemplo "img/consultorio.jpg". Vacío "" = se muestra un diseño neutro.
+// por ejemplo "img/consultorio.jpg". Vacío "" = en la portada se muestra el
+// ícono de Nutricel y en "Quién te atiende" un diseño neutro.
 const IMAGES = {
-  portada: "",     // EJEMPLO: foto del consultorio o del profesional (portada)
-  profesional: ""  // EJEMPLO: foto del profesional (sección "Sobre mí")
+  portada: "img/portada-sueroterapia.jpg", // foto de la portada
+  profesional: "img/dra-ana-gabriela-gonzalez.jpg" // foto de la Dra. (sección "Quién te atiende")
 };
 
 // Preguntas frecuentes. Podés usar {obrasSociales}, {horarios}, {modalidad},
 // {precio}, {direccionCompleta} o {nombre} y se completan solos.
-const FAQ = [ // EJEMPLO: revisá y adaptá cada respuesta
+const FAQ = [
+  {
+    q: "¿Qué es la Medicina Orthomolecular?",
+    a: "Es un enfoque que trabaja con nutrientes, como vitaminas y minerales, según las necesidades de " +
+       "cada persona. Se considera un complemento y no reemplaza los tratamientos indicados por tu médico."
+  },
   {
     q: "¿Cómo es la primera consulta?",
-    a: "Dura alrededor de una hora. Charlamos sobre tus hábitos, tu rutina y lo que te gustaría lograr, " +
-       "y a partir de eso definimos juntos los próximos pasos."
+    a: "Charlamos sobre tu historia, tus hábitos y lo que te gustaría trabajar. A partir de eso, la " +
+       "Dra. Gonzalez te propone un plan pensado para vos."
   },
   {
     q: "¿Qué tengo que llevar?",
@@ -138,13 +137,12 @@ const FAQ = [ // EJEMPLO: revisá y adaptá cada respuesta
     a: "Obras sociales y prepagas: {obrasSociales}. Escribinos por WhatsApp y te confirmamos si tu cobertura aplica."
   },
   {
-    q: "¿Cómo cancelo o reprogramo un turno?",
+    q: "¿Cómo cancelo o reprogramo un turno?", // EJEMPLO: confirmá la anticipación real
     a: "Avisanos por WhatsApp con al menos 24 horas de anticipación y te ofrecemos otro día y horario."
   },
   {
-    q: "¿Cómo funciona la consulta virtual?",
-    a: "Es por videollamada. Antes del turno te enviamos el enlace por WhatsApp. Solo necesitás conexión " +
-       "a internet y un lugar tranquilo."
+    q: "¿Atienden a domicilio?",
+    a: "Sí. Elegí Consulta domiciliaria al pedir tu turno y coordinamos zona, día y horario por WhatsApp."
   },
   {
     q: "¿Tengo que hacerme estudios antes?",
@@ -187,7 +185,7 @@ function esc(value) {
 const DAY_NAMES = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 const DAY_SCHEMA = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const MONTH_ABBR = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
-const MODALIDAD_LABEL = { presencial: "Presencial", virtual: "Virtual" };
+const MODALIDAD_LABEL = { presencial: "Presencial", domicilio: "A domicilio" };
 
 const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -209,6 +207,36 @@ function daysToText(dias) {
     return `${capitalize(DAY_NAMES[sorted[0]])} a ${DAY_NAMES[sorted[sorted.length - 1]]}`;
   }
   return capitalize(listToText(sorted.map((d) => DAY_NAMES[d])));
+}
+
+/* "Lunes a viernes de 8 a 12 h y de 14 a 19 h": agrupa los bloques que
+   comparten los mismos días para no repetirlos. */
+function horariosText(bloques) {
+  const grupos = [];
+  bloques.forEach((b) => {
+    const key = [...b.dias].sort().join(",");
+    let g = grupos.find((x) => x.key === key);
+    if (!g) grupos.push((g = { key, dias: b.dias, rangos: [] }));
+    g.rangos.push(`de ${formatHour(b.desde)} a ${formatHour(b.hasta)} h`);
+  });
+  return grupos.map((g) => `${daysToText(g.dias)} ${listToText(g.rangos)}`).join(" · ");
+}
+
+/* Franjas para el formulario de turnos, a partir de los horarios. */
+function franjasFromHorarios() {
+  const vistas = new Map();
+  CLINIC.horarios.forEach((b) => {
+    const key = `${b.desde}-${b.hasta}`;
+    if (vistas.has(key)) return;
+    const manana = Number(b.desde.split(":")[0]) < 13;
+    vistas.set(key, {
+      value: `${manana ? "manana" : "tarde"}-${b.desde.replace(":", "")}`,
+      label: manana ? "Mañana" : "Tarde",
+      rango: `${formatHour(b.desde)} a ${formatHour(b.hasta)} h`,
+      icono: manana ? "sun" : "sunset"
+    });
+  });
+  return [...vistas.values()];
 }
 
 function modalidadesText(list) {
@@ -245,9 +273,7 @@ const DATA = {
   direccion: CLINIC.direccion,
   zona: CLINIC.zona,
   direccionCompleta: [CLINIC.direccion, CLINIC.zona].filter(Boolean).join(", "),
-  horarios: CLINIC.horarios
-    .map((h) => `${daysToText(h.dias)} de ${formatHour(h.desde)} a ${formatHour(h.hasta)} h`)
-    .join(" · "),
+  horarios: horariosText(CLINIC.horarios),
   modalidad: modalidadesText(CLINIC.modalidad),
   obrasSociales: Array.isArray(CLINIC.obrasSociales)
     ? listToText(CLINIC.obrasSociales)
@@ -255,7 +281,7 @@ const DATA = {
   precio: CLINIC.precio,
   instagram: CLINIC.instagram ? "@" + CLINIC.instagram : "",
   email: CLINIC.email,
-  whatsapp: "+" + WHATSAPP_NUMBER,
+  whatsapp: WHATSAPP_DISPLAY || "+" + WHATSAPP_NUMBER,
   anio: String(new Date().getFullYear())
 };
 
@@ -275,11 +301,11 @@ function fill(template) {
 
 /* 3. ÍCONOS SVG PROPIOS -------------------------------------------------- */
 const ICONS = {
+  iv: '<circle cx="12" cy="3.6" r="1.1"/><path d="M8.5 5h7a1.5 1.5 0 0 1 1.5 1.5v6.5a3.5 3.5 0 0 1-3.5 3.5h-3A3.5 3.5 0 0 1 7 13V6.5A1.5 1.5 0 0 1 8.5 5z"/><path d="M7 11h10M12 16.5V19"/><path d="M12 20.2c.8 1 1.2 1.6 1.2 2a1.2 1.2 0 0 1-2.4 0c0-.4.4-1 1.2-2z"/>',
   leaf: '<path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l7.5-7.5"/>',
   clipboard: '<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3.2H9z"/><path d="M9 11.5h6M9 15.5h4"/>',
   refresh: '<path d="M19.5 11A7.5 7.5 0 0 0 6.2 6.8L4.5 8.5"/><path d="M4.5 4.5v4h4"/><path d="M4.5 13a7.5 7.5 0 0 0 13.3 4.2l1.7-1.7"/><path d="M19.5 19.5v-4h-4"/>',
   activity: '<path d="M3 12h4l2.5-6 5 12 2.5-6h4"/>',
-  video: '<rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="M15.5 10.2 21 7v10l-5.5-3.2z"/>',
   apple: '<path d="M12 7.5c-1.6-1.2-5.5-1.5-6.6 2.2-1 3.4 1.2 8.6 3.8 9.6 1 .4 1.8-.2 2.8-.2s1.8.6 2.8.2c2.6-1 4.8-6.2 3.8-9.6-1.1-3.7-5-3.4-6.6-2.2z"/><path d="M12 7.5c0-2 1-3.5 3-4"/>',
   heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
   calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
@@ -331,6 +357,21 @@ function bindData() {
     else el.hidden = true;
   });
   $$("[data-icon]").forEach((el) => { el.innerHTML = icon(el.dataset.icon); });
+  $$("[data-brand]").forEach((el) => { el.innerHTML = brandMarkup(); });
+  // Bloques que dependen de datos todavía no cargados (matrícula, formación).
+  const show = {
+    matricula: SHOW_MATRICULA && !!CLINIC.matricula,
+    formacion: SHOW_FORMACION && ABOUT.formacion.length > 0,
+    email: !!CLINIC.email
+  };
+  $$("[data-requires]").forEach((el) => { if (!show[el.dataset.requires]) el.remove(); });
+}
+
+/* Logo (ícono + logotipo) para el encabezado y el pie. */
+const LOGO_ALT = `${CLINIC.nombre}, ${CLINIC.especialidad}`;
+function brandMarkup() {
+  return `<img class="brand-icon" src="img/logo-icono.svg" alt="" width="44" height="44">` +
+    `<img class="brand-logo" src="img/logo-nutricel.svg" alt="${esc(LOGO_ALT)}" width="166" height="44">`;
 }
 
 function renderFooter() {
@@ -345,9 +386,9 @@ function renderFooter() {
   footer.innerHTML = `
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">N</span><span class="brand-name">${esc(CLINIC.nombre)}</span></a>
+        <a class="brand" href="index.html">${brandMarkup()}</a>
         <p class="footer-pro"><strong>${esc(CLINIC.profesional)}</strong><br>
-          ${esc(CLINIC.especialidad)} · Matrícula ${esc(CLINIC.matricula)}</p>
+          ${esc(CLINIC.especialidad)}${SHOW_MATRICULA && CLINIC.matricula ? ` · Matrícula ${esc(CLINIC.matricula)}` : ""}</p>
         <p class="footer-muted">${esc(DATA.direccionCompleta)}<br>${esc(DATA.horarios)}</p>
       </div>
       <nav class="footer-nav" aria-label="Pie de página">
@@ -402,19 +443,23 @@ function initNav() {
 
 function renderPhotos() {
   const alts = {
-    portada: `Consultorio de ${CLINIC.nombre}`,
-    profesional: `Foto de ${CLINIC.profesional}`
+    portada: `${CLINIC.profesional} preparando un suero en ${CLINIC.nombre}`,
+    profesional: `${CLINIC.profesional} en su consultorio`
   };
   $$("[data-photo]").forEach((el) => {
     const key = el.dataset.photo;
     const src = IMAGES[key];
     if (src) {
-      el.innerHTML = `<img src="${esc(src)}" alt="${esc(alts[key] || "")}" loading="lazy" decoding="async">`;
+      // La portada es lo primero que se ve: se carga sin demora y con prioridad alta.
+      const carga = key === "portada" ? 'fetchpriority="high"' : 'loading="lazy"';
+      el.innerHTML = `<img src="${esc(src)}" alt="${esc(alts[key] || "")}" ${carga} decoding="async">`;
     } else {
       el.classList.add("is-placeholder");
       el.innerHTML = `<div class="photo-placeholder" aria-hidden="true">
           <span class="blob blob-1"></span><span class="blob blob-2"></span>
-          ${icon(key === "profesional" ? "user" : "leaf")}
+          ${key === "portada"
+            ? '<img class="placeholder-logo" src="img/logo-icono.svg" alt="">'
+            : icon("user")}
         </div>`;
     }
   });
@@ -425,11 +470,12 @@ function renderPhotos() {
 function renderTrust() {
   $$("[data-trust]").forEach((el) => {
     const items = [
-      { icon: "shield", label: "Matrícula", value: DATA.matricula },
+      SHOW_MATRICULA && CLINIC.matricula ? { icon: "shield", label: "Matrícula", value: DATA.matricula } : null,
       { icon: "devices", label: "Modalidad", value: DATA.modalidad },
       { icon: "card", label: "Obras sociales y prepagas", value: DATA.obrasSociales },
       { icon: "clock", label: "Horarios", value: DATA.horarios }
-    ];
+    ].filter(Boolean);
+    el.style.setProperty("--trust-cols", items.length);
     el.innerHTML = items.map((it) => `
       <li class="trust-item">
         <span class="trust-icon">${icon(it.icon)}</span>
@@ -449,7 +495,7 @@ function renderServices() {
         <${h} class="card-title">${esc(s.nombre)}</${h}>
         <p>${esc(s.descripcion)}</p>
         <ul class="meta">
-          <li>${icon("clock")}<span><span class="sr-only">Duración: </span>${esc(s.duracion)}</span></li>
+          ${s.duracion ? `<li>${icon("clock")}<span><span class="sr-only">Duración: </span>${esc(s.duracion)}</span></li>` : ""}
           <li>${icon("devices")}<span><span class="sr-only">Modalidad: </span>${esc(modalidadesText(serviceModalities(s)))}</span></li>
           ${s.precio ? `<li>${icon("card")}<span><span class="sr-only">Valor: </span>${esc(s.precio)}</span></li>` : ""}
         </ul>
@@ -490,7 +536,7 @@ function renderFaq() {
 function renderAbout() {
   const text = $("[data-about-text]");
   if (text) text.textContent = ABOUT.presentacion;
-  const list = $("[data-about-formacion]");
+  const list = $("[data-about-formacion]"); // se quita si SHOW_FORMACION = false
   if (list) list.innerHTML = ABOUT.formacion.map((f) => `<li>${icon("graduation")}<span>${esc(f)}</span></li>`).join("");
 }
 
@@ -562,7 +608,8 @@ function initBooking() {
   const stepItems = $$(".wizard-steps li", form);
   const errorSummary = $("[data-error-summary]", form);
   const sendBtn = $("#wa-send", form);
-  const FRANJAS = { manana: "Mañana", tarde: "Tarde" };
+  const FRANJAS = franjasFromHorarios();
+  const barrioWrap = $("[data-barrio-wrap]", form);
   let current = 0;
 
   const radioValue = (name) => (form.querySelector(`input[name="${name}"]:checked`) || {}).value || "";
@@ -576,7 +623,7 @@ function initBooking() {
         <span class="option-icon">${icon(s.icono)}</span>
         <span class="option-text">
           <span class="option-title">${esc(s.nombre)}</span>
-          <span class="option-sub">${esc(s.duracion)} · ${esc(modalidadesText(serviceModalities(s)))}</span>
+          <span class="option-sub">${s.duracion ? `${esc(s.duracion)} · ` : ""}${esc(modalidadesText(serviceModalities(s)))}</span>
         </span>
         <span class="option-check">${icon("check")}</span>
       </span>
@@ -593,11 +640,11 @@ function initBooking() {
       <label class="option">
         <input type="radio" name="modalidad" value="${m}">
         <span class="option-body">
-          <span class="option-icon">${icon(m === "virtual" ? "video" : "home")}</span>
+          <span class="option-icon">${icon(m === "domicilio" ? "home" : "pin")}</span>
           <span class="option-text">
-            <span class="option-title">${MODALIDAD_LABEL[m]}</span>
-            <span class="option-sub">${m === "virtual"
-              ? "Por videollamada. Te enviamos el enlace por WhatsApp."
+            <span class="option-title">${m === "domicilio" ? MODALIDAD_LABEL[m] : "En el consultorio"}</span>
+            <span class="option-sub">${m === "domicilio"
+              ? "La doctora te atiende en tu casa. Coordinamos zona, día y horario por WhatsApp."
               : esc(DATA.direccionCompleta)}</span>
           </span>
           <span class="option-check">${icon("check")}</span>
@@ -606,8 +653,32 @@ function initBooking() {
     const toCheck = mods.length === 1 ? mods[0] : (mods.includes(previous) ? previous : "");
     if (toCheck) form.querySelector(`input[name="modalidad"][value="${toCheck}"]`).checked = true;
     modNote.hidden = mods.length !== 1;
-    if (mods.length === 1) modNote.textContent = `Este servicio se ofrece solo en modalidad ${MODALIDAD_LABEL[mods[0]].toLowerCase()}.`;
+    if (mods.length === 1) {
+      modNote.textContent = mods[0] === "domicilio"
+        ? "Este servicio es a domicilio."
+        : "Este servicio se realiza en el consultorio.";
+    }
+    syncBarrio();
   }
+
+  /* "Barrio o zona": solo se pide (y es obligatorio) si la atención es a domicilio. */
+  function syncBarrio() {
+    const domicilio = radioValue("modalidad") === "domicilio";
+    barrioWrap.hidden = !domicilio;
+    if (!domicilio) { field("barrio").value = ""; clearError("barrio"); }
+  }
+
+  /* Paso 3: franjas horarias (salen de CLINIC.horarios) */
+  $("[data-franja-options]", form).innerHTML = FRANJAS.map((f) => `
+    <label class="option">
+      <input type="radio" name="franja" value="${f.value}">
+      <span class="option-body">
+        <span class="option-icon">${icon(f.icono)}</span>
+        <span class="option-text"><span class="option-title">${f.label}</span>
+        <span class="option-sub">${esc(f.rango)}</span></span>
+        <span class="option-check">${icon("check")}</span>
+      </span>
+    </label>`).join("");
 
   /* Paso 3: calendario que respeta los días de atención */
   const calBox = $("[data-calendar]", form);
@@ -641,39 +712,33 @@ function initBooking() {
       `<div class="cal-grid">${cells}</div>`;
   })();
 
-  const otraWrap = $("[data-franja-otra]", form);
-  const otraInput = $("#franja-otra", form);
-
   form.addEventListener("change", (e) => {
     const name = e.target.name;
     if (name === "servicio") renderModalidades();
+    if (name === "modalidad") syncBarrio();
     if (name === "fecha") dateOut.textContent = `Elegiste: ${formatLongDate(fromISO(e.target.value))}.`;
-    if (name === "franja") {
-      otraWrap.hidden = e.target.value !== "otra";
-      if (!otraWrap.hidden) otraInput.focus();
-    }
-    clearError(name === "franja-otra" ? "franja" : name);
+    clearError(name);
   });
-  form.addEventListener("input", (e) => { if (e.target.name) clearError(e.target.name === "franja-otra" ? "franja" : e.target.name); });
+  form.addEventListener("input", (e) => { if (e.target.name) clearError(e.target.name); });
 
   /* Validación */
-  const field = (name) => form.elements[name];
+  function field(name) { return form.elements[name]; }
   const value = (name) => (field(name).value || "").trim();
 
   const validators = [
     () => (radioValue("servicio") ? [] : [["servicio", "Elegí un servicio para continuar."]]),
-    () => (radioValue("modalidad") ? [] : [["modalidad", "Elegí si preferís la consulta presencial o virtual."]]),
+    () => (radioValue("modalidad") ? [] : [["modalidad", "Elegí si preferís atenderte en el consultorio o a domicilio."]]),
     () => {
       const errs = [];
       if (!radioValue("fecha")) errs.push(["fecha", "Elegí un día del calendario."]);
       if (!radioValue("franja")) errs.push(["franja", "Elegí una franja horaria."]);
-      else if (radioValue("franja") === "otra" && value("franja-otra").length < 3) {
-        errs.push(["franja", "Contanos qué horario te queda cómodo."]);
-      }
       return errs;
     },
     () => {
       const errs = [];
+      if (radioValue("modalidad") === "domicilio" && value("barrio").length < 3) {
+        errs.push(["barrio", "Escribí tu barrio o zona para coordinar la visita."]);
+      }
       const nombre = value("nombre");
       if (nombre.split(/\s+/).filter((w) => w.length > 1).length < 2) {
         errs.push(["nombre", "Escribí tu nombre y apellido."]);
@@ -696,7 +761,6 @@ function initBooking() {
     const msg = $(`#err-${name}`, form);
     if (msg) { msg.hidden = true; msg.textContent = ""; }
     $$(`[name="${name}"]`, form).forEach((i) => i.removeAttribute("aria-invalid"));
-    if (name === "franja" && otraInput) otraInput.removeAttribute("aria-invalid");
   }
 
   function showErrors(errs) {
@@ -710,13 +774,10 @@ function initBooking() {
       const msg = $(`#err-${name}`, form);
       if (msg) { msg.textContent = text; msg.hidden = false; }
       $$(`[name="${name}"]`, form).forEach((i) => i.setAttribute("aria-invalid", "true"));
-      if (name === "franja" && radioValue("franja") === "otra") otraInput.setAttribute("aria-invalid", "true");
     });
     if (errs.length) {
       const [name] = errs[0];
-      let target = name === "franja" && radioValue("franja") === "otra"
-        ? otraInput
-        : form.querySelector(`[name="${name}"]:checked:not(:disabled)`) || form.querySelector(`[name="${name}"]:not(:disabled)`);
+      const target = form.querySelector(`[name="${name}"]:checked:not(:disabled)`) || form.querySelector(`[name="${name}"]:not(:disabled)`);
       if (target) target.focus();
     }
     return errs.length === 0;
@@ -756,12 +817,14 @@ function initBooking() {
 
   /* Resumen y mensaje de WhatsApp */
   function collect() {
-    const franja = radioValue("franja");
+    const franja = FRANJAS.find((f) => f.value === radioValue("franja"));
+    const modalidad = radioValue("modalidad");
     return [
       ["Servicio", (getService() || {}).nombre],
-      ["Modalidad", MODALIDAD_LABEL[radioValue("modalidad")]],
+      ["Modalidad", modalidad === "presencial" ? "En el consultorio" : MODALIDAD_LABEL[modalidad]],
+      ["Barrio o zona", modalidad === "domicilio" ? value("barrio") : ""],
       ["Fecha preferida", radioValue("fecha") ? capitalize(formatLongDate(fromISO(radioValue("fecha")))) : ""],
-      ["Franja preferida", franja === "otra" ? `Otra: ${value("franja-otra")}` : FRANJAS[franja]],
+      ["Franja preferida", franja ? `${franja.label} (${franja.rango})` : ""],
       ["Nombre", value("nombre")],
       ["Teléfono", value("telefono")],
       ["Email", value("email")],
@@ -864,7 +927,7 @@ function initHeroCanvas() {
     for (const b of bubbles) {
       ctx.beginPath();
       ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(47, 165, 138, ${b.a.toFixed(3)})`;
+      ctx.fillStyle = `rgba(69, 187, 195, ${b.a.toFixed(3)})`; // turquesa #45BBC3
       ctx.fill();
     }
   }
@@ -909,11 +972,11 @@ function injectJsonLd() {
     "@context": "https://schema.org",
     "@type": "MedicalBusiness",
     name: CLINIC.nombre,
-    description: `${CLINIC.especialidad} · ${CLINIC.profesional} · Matrícula ${CLINIC.matricula}`,
+    description: `${CLINIC.especialidad} · ${CLINIC.profesional}`,
     url: base,
     image: new URL("og-image.png", base).href,
-    logo: new URL("favicon.svg", base).href,
-    telephone: DATA.whatsapp,
+    logo: new URL("img/logo-icono.svg", base).href,
+    telephone: "+" + WHATSAPP_NUMBER,
     address: {
       "@type": "PostalAddress",
       streetAddress: CLINIC.direccion,
@@ -930,7 +993,7 @@ function injectJsonLd() {
       "@type": "Person",
       name: CLINIC.profesional,
       jobTitle: CLINIC.especialidad,
-      identifier: CLINIC.matricula
+      ...(SHOW_MATRICULA && CLINIC.matricula ? { identifier: CLINIC.matricula } : {})
     },
     availableService: SERVICES.map((s) => ({ "@type": "MedicalProcedure", name: s.nombre, description: s.descripcion }))
   };
